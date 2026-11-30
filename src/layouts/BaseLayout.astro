@@ -24,9 +24,29 @@ const title = pageTitle ? `${pageTitle} — GnanaSai` : "GnanaSai — 3D Technic
     />
 
     <script is:inline>
-      const saved = localStorage.getItem("theme");
-      const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      // Theme mode: "light", "dark" or "auto" (follows the system). data-theme is the resolved theme.
+      (() => {
+        const media = matchMedia("(prefers-color-scheme: dark)");
+        const root = document.documentElement;
+        let mode = "auto";
+        try {
+          const saved = localStorage.getItem("theme");
+          if (saved === "light" || saved === "dark") mode = saved;
+        } catch {}
+        const apply = () => {
+          root.dataset.themeMode = mode;
+          root.dataset.theme = mode === "auto" ? (media.matches ? "dark" : "light") : mode;
+        };
+        window.setThemeMode = (next) => {
+          mode = next;
+          try {
+            localStorage.setItem("theme", next);
+          } catch {}
+          apply();
+        };
+        media.addEventListener("change", () => mode === "auto" && apply());
+        apply();
+      })();
     </script>
   </head>
 

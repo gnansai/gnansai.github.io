@@ -45,7 +45,8 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
         }
       </nav>
 
-      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark theme">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Theme">
+        <svg class="icon-auto" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 15.5A7.5 7.5 0 1 1 9.5 6a5.8 5.8 0 0 0 7.5 9.5z"></path><circle cx="18.5" cy="5.5" r="1.8"></circle><path d="M18.5 1.5v.8M18.5 8.7v.8M14.5 5.5h.8M21.7 5.5h.8"></path></svg>
         <svg class="icon-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
         <svg class="icon-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
       </button>
@@ -196,29 +197,34 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
     color: var(--accent);
   }
 
-  .icon-sun,
-  :global([data-theme="dark"]) .icon-moon {
+  /* One icon per mode: sun = light, moon = dark, moon with small sun = auto. */
+  .theme-toggle svg {
     display: none;
   }
 
-  :global([data-theme="dark"]) .icon-sun {
+  :global([data-theme-mode="light"]) .theme-toggle .icon-sun,
+  :global([data-theme-mode="dark"]) .theme-toggle .icon-moon,
+  :global([data-theme-mode="auto"]) .theme-toggle .icon-auto {
     display: block;
   }
 </style>
 
 <script>
   const button = document.getElementById("theme-toggle");
+  const order = ["light", "dark", "auto"];
+  const labels = { light: "Light theme", dark: "Dark theme", auto: "Automatic theme (follows system)" };
 
   function setLabel() {
-    const dark = document.documentElement.dataset.theme === "dark";
-    button?.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+    const mode = document.documentElement.dataset.themeMode ?? "auto";
+    const next = order[(order.indexOf(mode) + 1) % order.length];
+    button?.setAttribute("aria-label", `${labels[mode]}. Switch to ${labels[next].toLowerCase()}`);
+    button?.setAttribute("title", labels[mode]);
   }
 
   setLabel();
   button?.addEventListener("click", () => {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    localStorage.setItem("theme", next);
+    const mode = document.documentElement.dataset.themeMode ?? "auto";
+    window.setThemeMode(order[(order.indexOf(mode) + 1) % order.length]);
     setLabel();
   });
 </script>
