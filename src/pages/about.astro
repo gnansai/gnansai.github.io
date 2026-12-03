@@ -4,6 +4,7 @@ import { email, socialLinks } from "../data/socialLinks.js";
 import { softwares } from "../data/softwares.js";
 import { projectTypes } from "../data/porjectTypes.js";
 import { experience } from "../data/experience.js";
+import { education } from "../data/education.js";
 
 const upwork = socialLinks.find((item) => item.name === "Upwork");
 ---
@@ -60,6 +61,27 @@ const upwork = socialLinks.find((item) => item.name === "Upwork");
                     </p>
                     {job.description && <p class="job-desc">{job.description}</p>}
                     {job.stats && <p class="job-stats">{job.stats.join(" · ")}</p>}
+                  </li>
+                ))
+              }
+            </ol>
+          </dd>
+        </div>
+
+        <div class="row">
+          <dt>Education</dt>
+          <dd>
+            <ol class="jobs">
+              {
+                education.map((item) => (
+                  <li class="job">
+                    <div class="job-head">
+                      <span class="job-role">{item.school}</span>
+                      <span class="job-dates">
+                        {item.start} – {item.end}
+                      </span>
+                    </div>
+                    <p class="muted">{item.degree}</p>
                   </li>
                 ))
               }
