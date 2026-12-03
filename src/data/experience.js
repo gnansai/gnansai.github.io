@@ -1,15 +1,6 @@
 // Newest first. Leave `end` empty for a current role; `description`, `stats` and `link` are optional.
 export const experience = [
     {
-        role: "Senior 3D Web Engineer",
-        company: "Bryto",
-        type: "Freelance",
-        location: "Remote",
-        start: "Jan 2026",
-        end: "",
-        link: "https://bryto.com/",
-    },
-    {
         role: "CG Generalist",
         company: "Upwork",
         type: "Freelance",
@@ -19,6 +10,15 @@ export const experience = [
         link: "https://www.upwork.com/freelancers/~0121c5733ab653a5c6",
         description: "Real-time 3D content, product visualizations and XR work for clients worldwide — Blender, Three.js.",
         stats: ["70 completed jobs", "3,200+ hours"],
+    },
+    {
+        role: "Senior 3D Web Engineer",
+        company: "Bryto",
+        type: "Freelance",
+        location: "Remote",
+        start: "Jan 2026",
+        end: "Nov 2026",
+        link: "https://bryto.com/",
     },
     {
         role: "Blender Technical Artist",
