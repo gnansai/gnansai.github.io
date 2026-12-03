@@ -19,6 +19,7 @@ export const experience = [
         start: "Jan 2026",
         end: "Nov 2026",
         link: "https://bryto.com/",
+        description: "Three.js and Blender.",
     },
     {
         role: "Blender Technical Artist",
