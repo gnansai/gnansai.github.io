@@ -38,5 +38,6 @@ export const experience = [
         location: "Bangalore, India",
         start: "Oct 2018",
         end: "Apr 2020",
+        description: "Worked as a 3D generalist on 3D advertisement videos.",
     },
 ];
